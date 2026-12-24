@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohammad Saad .S. Mulla | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0b0b0d;
+            --bg-elevated: #121216;
+            --card: #151519;
+            --red: #d41c24;
+            --red-dark: #6b090e;
+            --red-glow: rgba(212, 28, 36, 0.35);
+            --text: #f3f0ea;
+            --muted: #a1a1a8;
+            --border: rgba(255, 255, 255, 0.1);
+            --border-red: rgba(212, 28, 36, 0.45);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            scroll-behavior: smooth;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        /* ---- TOP MICRO BAR ---- */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 28px;
+            max-width: 1200px;
+            margin: 0 auto;
+            font-size: 0.7rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 10;
+        }
+
+        .topbar-left {
+            color: var(--red);
+            font-weight: 600;
+            line-height: 1.35;
+        }
+
+        .topbar-left span {
+            display: block;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: var(--muted);
+        }
+
+        .topbar-link {
+            color: var(--text);
+            padding: 7px 14px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            transition: border-color 0.2s, background 0.2s;
+            font-weight: 500;
+        }
+
+        .topbar-link:hover {
+            border-color: var(--red);
+            background: rgba(212, 28, 36, 0.12);
+        }
+
+        .spark {
+            color: var(--red);
+            font-size: 0.9rem;
+        }
+
+        /* ---- HERO ---- */
+        .hero {
+            position: relative;
+            padding: 18px 0 0;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+            background:
+                radial-gradient(circle at 52% 30%, rgba(185, 18, 26, 0.34), transparent 50%),
+                var(--bg);
+        }
+
+        .hero-bg-word {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Anton', sans-serif;
+            font-size: clamp(4.2rem, 20.5vw, 17.5rem);
+            line-height: 0.85;
+            letter-spacing: 0.01em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            background: linear-gradient(180deg, #e02028 0%, #8f0c12 62%, rgba(11, 11, 13, 0.15) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1.12fr 0.72fr;
+            align-items: end;
+            gap: 20px;
+            min-height: 540px;
+            padding-top: 26px;
+        }
+
+        .hero-left {
+            padding-bottom: 48px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .hello-script {
+            font-family: 'Alex Brush', cursive;
+            font-size: 2.35rem;
+            color: var(--text);
+            margin-bottom: -6px;
+            line-height: 1.1;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+        }
+
+        .hero-name {
+            font-family: 'Anton', sans-serif;
+            font-size: clamp(2.6rem, 4.7vw, 4rem);
+            line-height: 0.94;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            color: var(--text);
+            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.8);
+        }
+
+        .hero-role {
+            margin-top: 12px;
+            font-family: 'Anton', sans-serif;
+            font-size: 1.05rem;
+            letter-spacing: 0.06em;
+            color: var(--red);
+            text-transform: uppercase;
+            line-height: 1.25;
+        }
+
+        .hero-bio {
+            margin-top: 14px;
+            font-size: 0.88rem;
+            color: #c5c5cc;
+            max-width: 340px;
+            line-height: 1.6;
+        }
+
+        .hero-location {
+            margin-top: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.72rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .hero-location i {
+            color: var(--red);
+        }
+
+        .hero-actions {
+            margin-top: 22px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn-red {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 20px;
+            background: var(--red);
+            color: #fff;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: 1px solid var(--red);
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .btn-red:hover {
+            background: #b5151c;
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 18px;
+            background: rgba(11, 11, 13, 0.75);
+            color: var(--text);
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            transition: border-color 0.2s, color 0.2s, transform 0.2s;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--red);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* Seamless cutout portrait layered in front of PORTFOLIO letters */
+        .hero-center {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            position: relative;
+            z-index: 2;
+            align-self: end;
+        }
+
+        .portrait-cutout-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 520px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            margin-bottom: -2px;
+        }
+
+        .portrait-cutout-wrap img {
+            width: auto;
+            height: 600px;
+            max-width: 112%;
+            object-fit: contain;
+            object-position: bottom center;
+            display: block;
+            filter: contrast(1.06) brightness(0.95) saturate(0.94) drop-shadow(0 18px 42px rgba(0, 0, 0, 0.78));
+            -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 99%);
+            mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 99%);
+        }
+
+        /* Seamless bottom melt directly via mask (no dark box seam) */
+        .portrait-cutout-wrap::after {
+            display: none;
+        }
+
+        /* Hero Right Stats */
+        .hero-right {
+            padding-bottom: 52px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .hero-tagline {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.8rem;
+            color: #c9c9d0;
+            line-height: 1.45;
+        }
+
+        .spark-circle {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            flex-shrink: 0;
+            font-size: 0.85rem;
+        }
+
+        .stat-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stat-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .stat-num {
+            font-family: 'Anton', sans-serif;
+            font-size: 2.15rem;
+            color: var(--red);
+            line-height: 1;
+            min-width: 44px;
+        }
+
+        .stat-label {
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted);
+            line-height: 1.35;
+        }
+
+        /* ---- SECTION HEADERS ---- */
+        .section {
+            padding: 48px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 26px;
+        }
+
+        .section-title {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.35rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--text);
+        }
+
+        .section-link {
+            font-size: 0.72rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s;
+        }
+
+        .section-link:hover {
+            color: var(--red);
+        }
+
+        /* ---- SELECTED PROJECTS ---- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .project-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            transition: border-color 0.25s, transform 0.25s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            border-color: var(--border-red);
+            transform: translateY(-4px);
+        }
+
+        .project-thumb {
+            height: 170px;
+            padding: 18px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .thumb-dark {
+            background:
+                radial-gradient(circle at 80% 20%, rgba(212, 28, 36, 0.35), transparent 55%),
+                linear-gradient(135deg, #0a0a0d 0%, #191920 100%);
+            color: var(--text);
+        }
+
+        .thumb-light {
+            background:
+                linear-gradient(135deg, #f3f0ea 0%, #dfd9cf 100%);
+            color: #141417;
+        }
+
+        .thumb-crimson {
+            background:
+                radial-gradient(circle at 85% 30%, rgba(255, 255, 255, 0.14), transparent 45%),
+                linear-gradient(135deg, #240709 0%, #9b1218 100%);
+            color: #f8f5f0;
+        }
+
+        .thumb-kicker {
+            font-size: 0.62rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            opacity: 0.72;
+            font-weight: 600;
+        }
+
+        .thumb-headline {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.55rem;
+            line-height: 1.02;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            max-width: 82%;
+        }
+
+        .thumb-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 5px;
+            height: 30px;
+        }
+
+        .thumb-bars span {
+            width: 8px;
+            background: currentColor;
+            opacity: 0.75;
+            border-radius: 2px 2px 0 0;
+        }
+
+        .thumb-icon {
+            position: absolute;
+            right: 16px;
+            bottom: 14px;
+            font-size: 3rem;
+            opacity: 0.16;
+        }
+
+        .project-meta {
+            padding: 16px 16px 14px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .project-head {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .project-num {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.5rem;
+            color: var(--red);
+            line-height: 1;
+        }
+
+        .project-name {
+            font-family: 'Anton', sans-serif;
+            font-size: 0.96rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--text);
+            line-height: 1.2;
+        }
+
+        .project-stack {
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        .project-arrow {
+            color: var(--muted);
+            margin-top: 4px;
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        .project-card:hover .project-arrow {
+            color: var(--red);
+            transform: translateX(3px);
+        }
+
+        /* ---- 3-COLUMN BAND ---- */
+        .trio-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 1.1fr 0.78fr;
+            gap: 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .trio-col {
+            padding: 44px 32px;
+            border-right: 1px solid var(--border);
+        }
+
+        .trio-col:last-child {
+            border-right: none;
+        }
+
+        .col-heading {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--text);
+            margin-bottom: 22px;
+        }
+
+        .sub-heading {
+            font-size: 0.68rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--red);
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .edu-item {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .edu-item:last-of-type {
+            border-bottom: none;
+        }
+
+        .edu-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .edu-degree {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .edu-tag {
+            font-size: 0.66rem;
+            color: var(--red);
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            white-space: nowrap;
+        }
+
+        .edu-school {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        .skills-wrap {
+            margin-top: 26px;
+        }
+
+        .skill-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-pill {
+            padding: 6px 11px;
+            font-size: 0.68rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #d6d6dc;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            transition: border-color 0.2s, color 0.2s, background 0.2s;
+        }
+
+        .skill-pill:hover {
+            border-color: var(--red);
+            color: #fff;
+            background: rgba(212, 28, 36, 0.14);
+        }
+
+        /* Strengths Timeline (mirrors Work Process) */
+        .process-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            position: relative;
+        }
+
+        .process-item {
+            display: grid;
+            grid-template-columns: 24px 34px 1fr;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+        }
+
+        .process-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 52px;
+            top: 34px;
+            bottom: -14px;
+            width: 1px;
+            background: rgba(212, 28, 36, 0.35);
+        }
+
+        .process-num {
+            font-family: 'Anton', sans-serif;
+            font-size: 0.9rem;
+            color: var(--red);
+        }
+
+        .process-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: var(--bg);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            color: var(--text);
+            position: relative;
+            z-index: 2;
+        }
+
+        .process-text {
+            font-size: 0.8rem;
+            color: #cfcfd6;
+            line-height: 1.4;
+        }
+
+        /* Red Quote Panel */
+        .quote-panel {
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255, 80, 80, 0.22), transparent 55%),
+                linear-gradient(160deg, #9b1117 0%, #52070a 65%, #1d0507 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 100%;
+        }
+
+        .quote-mark {
+            font-family: 'Anton', sans-serif;
+            font-size: 3.4rem;
+            line-height: 0.8;
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        .quote-text {
+            font-size: 1.05rem;
+            line-height: 1.55;
+            font-weight: 500;
+            color: #f8f5f0;
+            margin: 18px 0 22px;
+        }
+
+        .quote-sign {
+            font-family: 'Alex Brush', cursive;
+            font-size: 2.15rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 18px;
+        }
+
+        .quote-foot {
+            border-top: 1px solid rgba(255, 255, 255, 0.22);
+            padding-top: 14px;
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.82);
+            line-height: 1.6;
+        }
+
+        /* ---- FOOTER / CONTACT ---- */
+        .footer {
+            padding: 48px 0 54px;
+            background:
+                radial-gradient(circle at 85% 90%, rgba(212, 28, 36, 0.2), transparent 45%),
+                var(--bg);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr 0.95fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .footer-title {
+            font-family: 'Anton', sans-serif;
+            font-size: 2rem;
+            line-height: 1.02;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .footer-desc {
+            font-size: 0.82rem;
+            color: var(--muted);
+            line-height: 1.6;
+            max-width: 280px;
+            margin-bottom: 18px;
+        }
+
+        .footer-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.72rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        .footer-cta-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid var(--red);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .footer-cta:hover .footer-cta-circle {
+            background: var(--red);
+            color: #fff;
+        }
+
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 0.85rem;
+            color: #d9d9e0;
+        }
+
+        .contact-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--red);
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .contact-row a:hover {
+            color: var(--red);
+        }
+
+        /* Laptop Visual Mockup */
+        .laptop-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .laptop-screen {
+            width: 100%;
+            max-width: 280px;
+            height: 155px;
+            background: linear-gradient(145deg, #16161b 0%, #0a0a0c 100%);
+            border: 6px solid #23232a;
+            border-bottom-width: 9px;
+            border-radius: 10px 10px 2px 2px;
+            padding: 16px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+        }
+
+        .laptop-screen::before {
+            content: '';
+            position: absolute;
+            right: -25px;
+            top: -15px;
+            width: 120px;
+            height: 190px;
+            background: linear-gradient(160deg, var(--red) 0%, #4b070a 100%);
+            transform: skewX(-18deg);
+            opacity: 0.85;
+        }
+
+        .laptop-label {
+            position: relative;
+            z-index: 2;
+            font-size: 0.58rem;
+            letter-spacing: 0.16em;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+
+        .laptop-big {
+            position: relative;
+            z-index: 2;
+            font-family: 'Anton', sans-serif;
+            font-size: 1.35rem;
+            line-height: 1.02;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            max-width: 145px;
+        }
+
+        .laptop-base {
+            width: 100%;
+            max-width: 300px;
+            height: 10px;
+            background: linear-gradient(180deg, #32323c 0%, #17171c 100%);
+            border-radius: 0 0 10px 10px;
+        }
+
+        /* ---- RESPONSIVE ---- */
+        @media (max-width: 980px) {
+            .topbar {
+                padding: 16px 18px;
+            }
+            .topbar-right span {
+                display: none;
+            }
+            .container {
+                padding: 0 18px;
+            }
+            .hero {
+                padding: 8px 0 32px;
+            }
+            .hero-bg-word {
+                top: 0;
+                font-size: clamp(4.4rem, 21vw, 9rem);
+            }
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 40px;
+                min-height: auto;
+                gap: 8px;
+            }
+            .hero-left {
+                order: 2;
+                padding-bottom: 12px;
+            }
+            .hero-center {
+                order: 1;
+            }
+            .portrait-cutout-wrap {
+                max-width: 290px;
+                margin: 0 auto -12px;
+            }
+            .portrait-cutout-wrap img {
+                width: 100%;
+                height: auto;
+                max-height: 360px;
+                max-width: 100%;
+            }
+            .portrait-cutout-wrap::after {
+                display: none;
+            }
+            .hero-name {
+                font-size: clamp(2.15rem, 10vw, 3.2rem);
+            }
+            .hero-right {
+                order: 3;
+                align-items: center;
+                padding-bottom: 8px;
+                gap: 20px;
+            }
+            .hero-bio {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-actions {
+                justify-content: center;
+            }
+            .stat-list {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 18px;
+            }
+            .stat-item {
+                border-bottom: none;
+                padding-bottom: 0;
+                gap: 10px;
+            }
+            .stat-num {
+                font-size: 1.8rem;
+                min-width: auto;
+            }
+            .section {
+                padding: 36px 0;
+            }
+            .section-bar {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            .trio-grid {
+                grid-template-columns: 1fr;
+            }
+            .trio-col {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                padding: 32px 18px;
+            }
+            .footer {
+                padding: 36px 0 42px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 28px;
+            }
+            .footer-desc {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .contact-row {
+                justify-content: center;
+                word-break: break-word;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="topbar-left">
+            CSE Student
+            <span>USN: 2MM24CS031</span>
+        </div>
+        <div class="topbar-right">
+            <span>Belagavi, Karnataka</span>
+            <span class="spark"><i class="fas fa-plus"></i></span>
+            <a href="resume.html" class="topbar-link">Resume</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-bg-word" aria-hidden="true">PORTFOLIO</div>
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-left">
+                    <div class="hello-script">Hello, I'm</div>
+                    <h1 class="hero-name">Mohammad Saad<br>.S. Mulla</h1>
+                    <div class="hero-role">Computer Science<br>Engineering Student</div>
+                    <p class="hero-bio">
+                        Passionate CS Engineering student dedicated to mastering core programming fundamentals, solving real-world problems, and building reliable software solutions.
+                    </p>
+                    <div class="hero-location">
+                        <i class="fas fa-globe"></i> Belagavi, Karnataka
+                    </div>
+                    <div class="hero-actions">
+                        <a href="resume.html" class="btn-red">
+                            View Full Resume <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="resume.pdf" download class="btn-ghost">
+                            Download PDF <i class="fas fa-download"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-center">
+                    <div class="portrait-cutout-wrap">
+                        <img src="photo-cutout.png" alt="Mohammad Saad .S. Mulla">
+                    </div>
+                </div>
+
+                <div class="hero-right">
+                    <div class="hero-tagline">
+                        <span class="spark-circle"><i class="fas fa-star"></i></span>
+                        <span>Turning ideas into reliable software solutions.</span>
+                    </div>
+                    <div class="stat-list">
+                        <div class="stat-item">
+                            <div class="stat-num">03</div>
+                            <div class="stat-label">Featured<br>Projects</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-num">16</div>
+                            <div class="stat-label">Technical<br>Skills</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-num">04</div>
+                            <div class="stat-label">Languages<br>Spoken</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-bar">
+                <h2 class="section-title">Selected Projects</h2>
+                <a href="resume.html#projects" class="section-link">
+                    View Full Details <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="projects-grid">
+                <a href="resume.html#projects" class="project-card">
+                    <div class="project-thumb thumb-dark">
+                        <span class="thumb-kicker">Python &bull; NLP Basics</span>
+                        <div class="thumb-headline">AI Resume<br>Analyzer</div>
+                        <div class="thumb-bars">
+                            <span style="height: 35%"></span>
+                            <span style="height: 60%"></span>
+                            <span style="height: 85%; background: var(--red); opacity: 1"></span>
+                            <span style="height: 55%"></span>
+                            <span style="height: 95%; background: var(--red); opacity: 1"></span>
+                        </div>
+                        <i class="fas fa-file-alt thumb-icon"></i>
+                    </div>
+                    <div class="project-meta">
+                        <div class="project-head">
+                            <span class="project-num">01</span>
+                            <div>
+                                <div class="project-name">AI Resume Analyzer</div>
+                                <div class="project-stack">Python &bull; NLP &bull; Web</div>
+                            </div>
+                        </div>
+                        <i class="fas fa-arrow-right project-arrow"></i>
+                    </div>
+                </a>
+
+                <a href="resume.html#projects" class="project-card">
+                    <div class="project-thumb thumb-light">
+                        <span class="thumb-kicker">Interactive DSA Tool</span>
+                        <div class="thumb-headline">Algorithm<br>Visualizer</div>
+                        <div class="thumb-bars">
+                            <span style="height: 90%; background: #141417"></span>
+                            <span style="height: 45%; background: var(--red); opacity: 1"></span>
+                            <span style="height: 75%; background: #141417"></span>
+                            <span style="height: 30%; background: #141417"></span>
+                            <span style="height: 65%; background: var(--red); opacity: 1"></span>
+                            <span style="height: 100%; background: #141417"></span>
+                        </div>
+                        <i class="fas fa-project-diagram thumb-icon"></i>
+                    </div>
+                    <div class="project-meta">
+                        <div class="project-head">
+                            <span class="project-num">02</span>
+                            <div>
+                                <div class="project-name">Algorithm Visualizer</div>
+                                <div class="project-stack">HTML &bull; CSS &bull; JS &bull; DSA</div>
+                            </div>
+                        </div>
+                        <i class="fas fa-arrow-right project-arrow"></i>
+                    </div>
+                </a>
+
+                <a href="resume.html#projects" class="project-card">
+                    <div class="project-thumb thumb-crimson">
+                        <span class="thumb-kicker">DBMS &bull; Analytics</span>
+                        <div class="thumb-headline">Attendance<br>System</div>
+                        <div class="thumb-bars">
+                            <span style="height: 60%"></span>
+                            <span style="height: 85%"></span>
+                            <span style="height: 50%"></span>
+                            <span style="height: 95%"></span>
+                            <span style="height: 72%"></span>
+                        </div>
+                        <i class="fas fa-chart-line thumb-icon"></i>
+                    </div>
+                    <div class="project-meta">
+                        <div class="project-head">
+                            <span class="project-num">03</span>
+                            <div>
+                                <div class="project-name">Smart Attendance System</div>
+                                <div class="project-stack">JS &bull; MySQL &bull; DBMS</div>
+                            </div>
+                        </div>
+                        <i class="fas fa-arrow-right project-arrow"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="trio-grid container" style="padding: 0; max-width: 1200px;">
+        <div class="trio-col">
+            <h2 class="col-heading">Education &amp; Skills</h2>
+            <div class="sub-heading">Education</div>
+            <div class="edu-item">
+                <div class="edu-top">
+                    <span class="edu-degree">B.E in Computer Science &amp; Engineering</span>
+                    <span class="edu-tag">2MM24CS031</span>
+                </div>
+                <div class="edu-school">Maratha Mandal Engineering College (MMEC), Belagavi</div>
+            </div>
+            <div class="edu-item">
+                <div class="edu-top">
+                    <span class="edu-degree">PUC (Pre-University)</span>
+                </div>
+                <div class="edu-school">Maratha Mandal PUC College</div>
+            </div>
+            <div class="edu-item">
+                <div class="edu-top">
+                    <span class="edu-degree">SSLC</span>
+                </div>
+                <div class="edu-school">Madni English Medium Primary and High School</div>
+            </div>
+
+            <div class="skills-wrap">
+                <div class="sub-heading">Skills</div>
+                <div class="skill-grid">
+                    <span class="skill-pill">C</span>
+                    <span class="skill-pill">C++</span>
+                    <span class="skill-pill">Java</span>
+                    <span class="skill-pill">Python</span>
+                    <span class="skill-pill">HTML5</span>
+                    <span class="skill-pill">CSS3</span>
+                    <span class="skill-pill">JavaScript</span>
+                    <span class="skill-pill">Bootstrap</span>
+                    <span class="skill-pill">DSA</span>
+                    <span class="skill-pill">OOP</span>
+                    <span class="skill-pill">DBMS</span>
+                    <span class="skill-pill">SQL / MySQL</span>
+                    <span class="skill-pill">Operating Systems</span>
+                    <span class="skill-pill">Computer Networks</span>
+                    <span class="skill-pill">Git &amp; GitHub</span>
+                    <span class="skill-pill">Linux</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="trio-col">
+            <h2 class="col-heading">Core Strengths</h2>
+            <div class="process-list">
+                <div class="process-item">
+                    <span class="process-num">01</span>
+                    <span class="process-icon"><i class="fas fa-bolt"></i></span>
+                    <span class="process-text">Consistent, self-motivated, and disciplined.</span>
+                </div>
+                <div class="process-item">
+                    <span class="process-num">02</span>
+                    <span class="process-icon"><i class="fas fa-lightbulb"></i></span>
+                    <span class="process-text">Strong problem-solving and analytical thinking skills.</span>
+                </div>
+                <div class="process-item">
+                    <span class="process-num">03</span>
+                    <span class="process-icon"><i class="fas fa-users"></i></span>
+                    <span class="process-text">Excellent teamwork and collaboration abilities.</span>
+                </div>
+                <div class="process-item">
+                    <span class="process-num">04</span>
+                    <span class="process-icon"><i class="fas fa-layer-group"></i></span>
+                    <span class="process-text">Adaptable and quick to learn new technologies.</span>
+                </div>
+                <div class="process-item">
+                    <span class="process-num">05</span>
+                    <span class="process-icon"><i class="fas fa-comments"></i></span>
+                    <span class="process-text">Effective communication and time-management skills.</span>
+                </div>
+                <div class="process-item">
+                    <span class="process-num">06</span>
+                    <span class="process-icon"><i class="fas fa-rocket"></i></span>
+                    <span class="process-text">Dedicated to continuous learning and achieving goals.</span>
+                </div>
+                <div class="process-item">
+                    <span class="process-num">07</span>
+                    <span class="process-icon"><i class="fas fa-shield-alt"></i></span>
+                    <span class="process-text">Ability to take initiative and work responsibly.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="trio-col quote-panel">
+            <div>
+                <div class="quote-mark">&ldquo;</div>
+                <p class="quote-text">
+                    Consistent effort, clean code, and continuous learning turn ideas into lasting impact.
+                </p>
+                <div class="quote-sign">Saad Mulla</div>
+            </div>
+            <div class="quote-foot">
+                USN: 2MM24CS031<br>
+                DOB: 10 August 2005<br>
+                Belagavi, Karnataka
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h2 class="footer-title">Let's Work<br>Together</h2>
+                    <p class="footer-desc">
+                        Open to academic collaborations, learning opportunities, and software engineering projects.
+                    </p>
+                    <a href="resume.html" class="footer-cta">
+                        <span class="footer-cta-circle"><i class="fas fa-arrow-right"></i></span>
+                        Open Full Resume
+                    </a>
+                </div>
+
+                <div class="contact-list">
+                    <div class="contact-row">
+                        <span class="contact-icon"><i class="fas fa-envelope"></i></span>
+                        <a href="mailto:iamsaadmulla@gmail.com">iamsaadmulla@gmail.com</a>
+                    </div>
+                    <div class="contact-row">
+                        <span class="contact-icon"><i class="fas fa-phone"></i></span>
+                        <a href="tel:+918888888888">+91 88888 88888</a>
+                    </div>
+                    <div class="contact-row">
+                        <span class="contact-icon"><i class="fas fa-map-marker-alt"></i></span>
+                        <span>Belagavi, Karnataka</span>
+                    </div>
+                    <div class="contact-row">
+                        <span class="contact-icon"><i class="fas fa-language"></i></span>
+                        <span>English, Urdu, Kannada, Marathi</span>
+                    </div>
+                </div>
+
+                <div class="laptop-wrap">
+                    <div class="laptop-screen">
+                        <span class="laptop-label">2MM24CS031 &bull; CSE</span>
+                        <div class="laptop-big">Code.<br>Learn.<br>Build.</div>
+                    </div>
+                    <div class="laptop-base"></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

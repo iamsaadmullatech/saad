@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume &amp; Bio-Data | Mohammad Saad .S. Mulla</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --surface: #131317;
+      --card: #17171c;
+      --red: #d41c24;
+      --red-deep: #68080d;
+      --text: #f3f0ea;
+      --muted: #a4a4ad;
+      --border: rgba(255, 255, 255, 0.11);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #070709;
+      color: var(--text);
+      line-height: 1.5;
+      padding: 28px 16px 44px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ---- TOP ACTION BAR ---- */
+    .action-bar {
+      max-width: 920px;
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .action-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+
+    .btn:hover {
+      border-color: var(--red);
+      transform: translateY(-1px);
+    }
+
+    .btn-red {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .btn-red:hover {
+      background: #b5151c;
+    }
+
+    /* ---- RESUME SHEET ---- */
+    .sheet {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+    }
+
+    /* ---- HERO HEADER ---- */
+    .resume-hero {
+      position: relative;
+      padding: 34px 36px 28px;
+      background:
+        radial-gradient(circle at 82% 25%, rgba(212, 28, 36, 0.34), transparent 52%),
+        linear-gradient(135deg, #160608 0%, #0b0b0d 62%);
+      border-bottom: 2px solid var(--red);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 28px;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .bg-word {
+      position: absolute;
+      top: -12px;
+      right: 18px;
+      font-family: 'Anton', sans-serif;
+      font-size: 7.4rem;
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      color: rgba(212, 28, 36, 0.14);
+      user-select: none;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+    }
+
+    .script-tag {
+      font-family: 'Alex Brush', cursive;
+      font-size: 1.75rem;
+      color: rgba(243, 240, 234, 0.9);
+      line-height: 1.05;
+      margin-bottom: -2px;
+    }
+
+    .resume-hero h1 {
+      font-family: 'Anton', sans-serif;
+      font-size: 2.75rem;
+      line-height: 0.96;
+      letter-spacing: 0.025em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .role-line {
+      margin-top: 8px;
+      font-family: 'Anton', sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    .role-line span {
+      color: var(--muted);
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      margin-left: 10px;
+      font-size: 0.8rem;
+    }
+
+    .contact-strip {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 0.82rem;
+      color: #d6d6dc;
+    }
+
+    .contact-strip span,
+    .contact-strip a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .contact-strip i {
+      color: var(--red);
+      font-size: 0.78rem;
+    }
+
+    .contact-strip a:hover {
+      color: var(--red);
+    }
+
+    .hero-photo {
+      position: relative;
+      z-index: 1;
+      width: 122px;
+      height: 148px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      margin-bottom: -28px;
+      overflow: visible;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      filter: contrast(1.06) brightness(0.96) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.65));
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+    }
+
+    /* ---- OBJECTIVE BAND ---- */
+    .objective-band {
+      padding: 18px 36px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .obj-badge {
+      font-family: 'Anton', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--red);
+      writing-mode: horizontal-tb;
+      flex-shrink: 0;
+      padding-right: 14px;
+      border-right: 2px solid var(--red);
+    }
+
+    .objective-band p {
+      font-size: 0.86rem;
+      color: #d2d2d8;
+      line-height: 1.55;
+    }
+
+    /* ---- TWO-COLUMN BODY ---- */
+    .resume-body {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+    }
+
+    .main-col {
+      padding: 26px 30px 28px 36px;
+      border-right: 1px solid var(--border);
+    }
+
+    .side-col {
+      padding: 26px 34px 28px 28px;
+      background: linear-gradient(180deg, #0f0f13 0%, #0b0b0d 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .sec {
+      margin-bottom: 24px;
+    }
+
+    .sec:last-child {
+      margin-bottom: 0;
+    }
+
+    .sec-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.12rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text);
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .sec-title i {
+      color: var(--red);
+      font-size: 0.9rem;
+    }
+
+    /* Projects */
+    .proj-item {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      padding: 11px 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--red);
+      margin-bottom: 11px;
+    }
+
+    .proj-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .proj-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.15rem;
+      color: var(--red);
+      line-height: 1.05;
+    }
+
+    .proj-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .proj-desc {
+      margin-top: 3px;
+      font-size: 0.8rem;
+      color: #bdbdc6;
+      line-height: 1.45;
+    }
+
+    .proj-tech {
+      margin-top: 5px;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    /* Education */
+    .edu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .edu-item {
+      padding-left: 12px;
+      border-left: 2px solid var(--red);
+    }
+
+    .edu-deg {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .edu-inst {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .skill-tag {
+      padding: 5px 10px;
+      font-size: 0.68rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #e1e1e7;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    /* Strengths Timeline */
+    .strength-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .strength-row {
+      display: grid;
+      grid-template-columns: 20px 26px 1fr;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .strength-row:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 41px;
+      top: 26px;
+      bottom: -10px;
+      width: 1px;
+      background: rgba(212, 28, 36, 0.42);
+    }
+
+    .s-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 0.78rem;
+      color: var(--red);
+    }
+
+    .s-ico {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.66rem;
+      color: var(--text);
+      position: relative;
+      z-index: 2;
+    }
+
+    .s-txt {
+      font-size: 0.77rem;
+      color: #d0d0d8;
+      line-height: 1.35;
+    }
+
+    /* Bio-Data / Personal Details Red Card */
+    .biodata-card {
+      background:
+        radial-gradient(circle at 18% 15%, rgba(255, 80, 80, 0.2), transparent 55%),
+        linear-gradient(155deg, #8b0e14 0%, #430608 100%);
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .biodata-card .sec-title {
+      border-bottom-color: rgba(255, 255, 255, 0.22);
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .biodata-card .sec-title i {
+      color: #fff;
+    }
+
+    .bio-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.76rem;
+    }
+
+    .bio-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .bio-key {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.72);
+      font-weight: 600;
+      font-size: 0.66rem;
+      flex-shrink: 0;
+    }
+
+    .bio-val {
+      color: #ffffff;
+      text-align: right;
+      font-weight: 500;
+    }
+
+    .sign-line {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .sign-script {
+      font-family: 'Alex Brush', cursive;
+      font-size: 1.32rem;
+      color: #fff;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .sign-label {
+      font-size: 0.56rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+      white-space: nowrap;
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media screen and (max-width: 760px) {
+      body {
+        padding: 14px 10px 30px;
+      }
+      .action-bar {
+        justify-content: center;
+      }
+      .btn {
+        padding: 8px 13px;
+        font-size: 0.68rem;
+      }
+      .sheet {
+        width: 100%;
+        max-width: 100%;
+      }
+      .resume-hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 22px 16px 20px;
+        gap: 14px;
+      }
+      .bg-word {
+        font-size: 4.5rem;
+        right: 50%;
+        transform: translateX(50%);
+        top: 6px;
+      }
+      .resume-hero h1 {
+        font-size: 1.95rem;
+        line-height: 1.04;
+        word-break: break-word;
+      }
+      .role-line {
+        font-size: 0.85rem;
+      }
+      .role-line span {
+        display: block;
+        margin-left: 0;
+        margin-top: 4px;
+        font-size: 0.74rem;
+      }
+      .hero-photo {
+        width: 106px;
+        height: 126px;
+        margin: 0 auto -6px;
+        order: -1;
+      }
+      .contact-strip {
+        justify-content: center;
+        font-size: 0.76rem;
+        gap: 6px 12px;
+      }
+      .contact-strip a,
+      .contact-strip span {
+        word-break: break-word;
+      }
+      .objective-band {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 14px 16px;
+        gap: 8px;
+      }
+      .obj-badge {
+        border-right: none;
+        padding-right: 0;
+        border-bottom: 2px solid var(--red);
+        padding-bottom: 3px;
+      }
+      .resume-body {
+        grid-template-columns: 1fr;
+      }
+      .main-col,
+      .side-col,
+      .proj-item,
+      .biodata-card {
+        min-width: 0;
+        max-width: 100%;
+      }
+      .main-col {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 18px 14px;
+      }
+      .side-col {
+        padding: 18px 14px;
+      }
+      .proj-item {
+        grid-template-columns: 24px 1fr;
+        gap: 8px;
+        padding: 10px;
+      }
+      .proj-desc,
+      .proj-tech {
+        word-break: break-word;
+      }
+      .bio-row {
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .bio-val {
+        word-break: break-word;
+      }
+    }
+
+    /* ---- PRINT / SINGLE-PAGE A4 PDF ---- */
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        width: 210mm;
+        height: 297mm;
+        padding: 0;
+        margin: 0;
+        background: #0b0b0d;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .action-bar {
+        display: none !important;
+      }
+
+      .sheet {
+        max-width: none;
+        width: 210mm;
+        min-height: 297mm;
+        height: 297mm;
+        border: none;
+        box-shadow: none;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .resume-hero {
+        flex-shrink: 0;
+        grid-template-columns: 1fr auto;
+        text-align: left;
+        padding: 20px 28px 18px;
+        overflow: visible;
+      }
+
+      .resume-hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .contact-strip {
+        margin-top: 10px;
+        font-size: 0.76rem;
+        gap: 6px 14px;
+        justify-content: flex-start;
+      }
+
+      .hero-photo {
+        width: 112px;
+        height: 136px;
+        margin: 0 0 -18px 0;
+        order: 0;
+      }
+
+      .objective-band {
+        flex-shrink: 0;
+        flex-direction: row;
+        align-items: center;
+        padding: 11px 28px;
+        gap: 14px;
+      }
+
+      .objective-band p {
+        font-size: 0.8rem;
+        line-height: 1.45;
+      }
+
+      .obj-badge {
+        border-right: 2px solid var(--red);
+        border-bottom: none;
+        padding-right: 12px;
+        padding-bottom: 0;
+      }
+
+      .resume-body {
+        grid-template-columns: 1.18fr 0.82fr;
+        flex: 1;
+      }
+
+      .main-col {
+        border-right: 1px solid var(--border);
+        border-bottom: none;
+        padding: 16px 22px 16px 28px;
+      }
+
+      .side-col {
+        padding: 16px 26px 16px 22px;
+        gap: 14px;
+      }
+
+      .sec {
+        margin-bottom: 14px;
+      }
+
+      .sec-title {
+        font-size: 1.02rem;
+        margin-bottom: 10px;
+        padding-bottom: 5px;
+      }
+
+      .proj-item {
+        padding: 8px 10px;
+        margin-bottom: 8px;
+      }
+
+      .proj-name {
+        font-size: 0.86rem;
+      }
+
+      .proj-desc {
+        font-size: 0.73rem;
+        line-height: 1.38;
+      }
+
+      .edu-list {
+        gap: 9px;
+      }
+
+      .skills-grid {
+        gap: 6px;
+      }
+
+      .skill-tag {
+        padding: 4px 8px;
+        font-size: 0.63rem;
+      }
+
+      .strength-list {
+        gap: 8px;
+      }
+
+      .strength-row:not(:last-child)::after {
+        bottom: -8px;
+      }
+
+      .biodata-card {
+        margin-top: auto;
+        padding: 14px 15px;
+      }
+
+      .bio-row {
+        padding: 4px 0;
+        font-size: 0.72rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="action-bar">
+    <a href="index.html" class="btn">
+      <i class="fas fa-arrow-left"></i> Back to Portfolio
+    </a>
+    <div class="action-group">
+      <button onclick="window.print()" class="btn" type="button">
+        <i class="fas fa-print"></i> Print
+      </button>
+      <a href="resume.pdf" download class="btn btn-red">
+        Download PDF <i class="fas fa-download"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <header class="resume-hero">
+      <div class="bg-word" aria-hidden="true">RESUME</div>
+      <div class="hero-copy">
+        <div class="script-tag">Resume &amp; Bio-Data</div>
+        <h1>Mohammad Saad .S. Mulla</h1>
+        <div class="role-line">
+          Computer Science Engineering Student
+          <span>USN: 2MM24CS031</span>
+        </div>
+        <div class="contact-strip">
+          <a href="mailto:iamsaadmulla@gmail.com"><i class="fas fa-envelope"></i> iamsaadmulla@gmail.com</a>
+          <a href="tel:+918888888888"><i class="fas fa-phone"></i> +91 88888 88888</a>
+          <span><i class="fas fa-map-marker-alt"></i> Belagavi, Karnataka</span>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="photo-cutout.png" alt="Mohammad Saad .S. Mulla">
+      </div>
+    </header>
+
+    <section class="objective-band">
+      <div class="obj-badge">Objective</div>
+      <p>
+        Dedicated Computer Science Engineering student eager to apply strong programming, problem-solving, and software development fundamentals to contribute to impactful technical projects and grow in a dynamic engineering environment.
+      </p>
+    </section>
+
+    <div class="resume-body">
+      <div class="main-col">
+        <section class="sec" id="projects">
+          <h2 class="sec-title"><i class="fas fa-code"></i> Selected Projects</h2>
+
+          <div class="proj-item">
+            <span class="proj-num">01</span>
+            <div>
+              <div class="proj-name">AI-Powered Resume Analyzer &amp; Skill Matcher</div>
+              <p class="proj-desc">
+                Parses PDF resumes, extracts technical skills, compares them against target job descriptions, and highlights missing keywords with actionable improvement feedback.
+              </p>
+              <div class="proj-tech">Python &bull; NLP Basics &bull; HTML5 &bull; CSS3 &bull; JavaScript</div>
+            </div>
+          </div>
+
+          <div class="proj-item">
+            <span class="proj-num">02</span>
+            <div>
+              <div class="proj-name">Interactive Algorithm Visualizer</div>
+              <p class="proj-desc">
+                Web application that animates classic sorting and pathfinding algorithms (Bubble, Merge, Quick Sort, BFS, DFS, Dijkstra's) step by step for better DSA intuition.
+              </p>
+              <div class="proj-tech">HTML5 &bull; CSS3 &bull; JavaScript &bull; DSA</div>
+            </div>
+          </div>
+
+          <div class="proj-item">
+            <span class="proj-num">03</span>
+            <div>
+              <div class="proj-name">Smart Student Attendance &amp; Analytics System</div>
+              <p class="proj-desc">
+                Tracks subject-wise attendance records, calculates eligibility percentages automatically, and generates low-attendance alerts through a structured dashboard.
+              </p>
+              <div class="proj-tech">HTML5 &bull; CSS3 &bull; JavaScript &bull; SQL / MySQL &bull; DBMS</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sec">
+          <h2 class="sec-title"><i class="fas fa-graduation-cap"></i> Education</h2>
+          <div class="edu-list">
+            <div class="edu-item">
+              <div class="edu-deg">B.E in Computer Science &amp; Engineering</div>
+              <div class="edu-inst">Maratha Mandal Engineering College (MMEC), Belagavi</div>
+            </div>
+            <div class="edu-item">
+              <div class="edu-deg">PUC (Pre-University)</div>
+              <div class="edu-inst">Maratha Mandal PUC College</div>
+            </div>
+            <div class="edu-item">
+              <div class="edu-deg">SSLC</div>
+              <div class="edu-inst">Madni English Medium Primary and High School</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sec">
+          <h2 class="sec-title"><i class="fas fa-laptop-code"></i> Technical Skills</h2>
+          <div class="skills-grid">
+            <span class="skill-tag">C</span>
+            <span class="skill-tag">C++</span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">HTML5</span>
+            <span class="skill-tag">CSS3</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">Bootstrap</span>
+            <span class="skill-tag">Data Structures &amp; Algorithms</span>
+            <span class="skill-tag">OOP</span>
+            <span class="skill-tag">DBMS</span>
+            <span class="skill-tag">SQL / MySQL</span>
+            <span class="skill-tag">Operating Systems</span>
+            <span class="skill-tag">Computer Networks</span>
+            <span class="skill-tag">Git &amp; GitHub</span>
+            <span class="skill-tag">Linux</span>
+          </div>
+        </section>
+      </div>
+
+      <aside class="side-col">
+        <section class="sec" style="margin-bottom: 0;">
+          <h2 class="sec-title"><i class="fas fa-star"></i> Strengths</h2>
+          <div class="strength-list">
+            <div class="strength-row">
+              <span class="s-num">01</span>
+              <span class="s-ico"><i class="fas fa-bolt"></i></span>
+              <span class="s-txt">Consistent, self-motivated, and disciplined.</span>
+            </div>
+            <div class="strength-row">
+              <span class="s-num">02</span>
+              <span class="s-ico"><i class="fas fa-lightbulb"></i></span>
+              <span class="s-txt">Strong problem-solving and analytical thinking skills.</span>
+            </div>
+            <div class="strength-row">
+              <span class="s-num">03</span>
+              <span class="s-ico"><i class="fas fa-users"></i></span>
+              <span class="s-txt">Excellent teamwork and collaboration abilities.</span>
+            </div>
+            <div class="strength-row">
+              <span class="s-num">04</span>
+              <span class="s-ico"><i class="fas fa-layer-group"></i></span>
+              <span class="s-txt">Adaptable and quick to learn new technologies.</span>
+            </div>
+            <div class="strength-row">
+              <span class="s-num">05</span>
+              <span class="s-ico"><i class="fas fa-comments"></i></span>
+              <span class="s-txt">Effective communication and time-management skills.</span>
+            </div>
+            <div class="strength-row">
+              <span class="s-num">06</span>
+              <span class="s-ico"><i class="fas fa-rocket"></i></span>
+              <span class="s-txt">Dedicated to continuous learning and achieving goals.</span>
+            </div>
+            <div class="strength-row">
+              <span class="s-num">07</span>
+              <span class="s-ico"><i class="fas fa-shield-alt"></i></span>
+              <span class="s-txt">Ability to take initiative and work responsibly.</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="biodata-card">
+          <h2 class="sec-title"><i class="fas fa-id-card"></i> Bio-Data</h2>
+          <div class="bio-row">
+            <span class="bio-key">Full Name</span>
+            <span class="bio-val">Mohammad Saad .S. Mulla</span>
+          </div>
+          <div class="bio-row">
+            <span class="bio-key">USN</span>
+            <span class="bio-val">2MM24CS031</span>
+          </div>
+          <div class="bio-row">
+            <span class="bio-key">DOB</span>
+            <span class="bio-val">10 August 2005</span>
+          </div>
+          <div class="bio-row">
+            <span class="bio-key">Location</span>
+            <span class="bio-val">Belagavi, Karnataka</span>
+          </div>
+          <div class="bio-row">
+            <span class="bio-key">Phone</span>
+            <span class="bio-val">+91 88888 88888</span>
+          </div>
+          <div class="bio-row">
+            <span class="bio-key">Email</span>
+            <span class="bio-val">iamsaadmulla@gmail.com</span>
+          </div>
+          <div class="bio-row">
+            <span class="bio-key">Languages</span>
+            <span class="bio-val">English, Urdu, Kannada, Marathi</span>
+          </div>
+          <div class="sign-line">
+            <span class="sign-label">Portfolio Bio-Data</span>
+            <span class="sign-script">Saad Mulla</span>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+</body>
+</html>
